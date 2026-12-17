@@ -52,6 +52,8 @@ cloud:
     s3:
       bucket: ${S3_BUCKET_NAME:momentlit-images}
       private-furniture-bucket: ${FURNITURE_S3_BUCKET_NAME:}
+      endpoint: ${S3_ENDPOINT:}
+      public-base-url: ${S3_PUBLIC_BASE_URL:}
 
 space-service:
   base-url: "${SPACE_SERVICE_BASE_URL:http://localhost:8082}"
