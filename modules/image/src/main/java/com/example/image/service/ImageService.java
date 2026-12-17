@@ -80,6 +80,11 @@ public class ImageService {
     @Value("${cloud.aws.s3.private-furniture-bucket}")
     private String privateFurnitureBucket;
 
+    // 공개 이미지 URL 의 앞부분. 비어 있으면 AWS S3 가상호스트 주소를 쓴다.
+    // 예: https://app.momentlit.store/momentlit-images  ->  {base}/images/{uuid}.jpg
+    @Value("${cloud.aws.s3.public-base-url:}")
+    private String publicBaseUrl;
+
     /**
      * @param privacyBlur false면 얼굴·번호판 자동 블라인드를 건너뛴다 — 본인 얼굴이 주인공인 프로필 사진용.
      */
@@ -309,6 +314,10 @@ public class ImageService {
     }
 
     private String createImageUrl(String key) {
+        if (publicBaseUrl != null && !publicBaseUrl.isBlank()) {
+            String base = publicBaseUrl.endsWith("/") ? publicBaseUrl.substring(0, publicBaseUrl.length() - 1) : publicBaseUrl;
+            return base + "/" + key;
+        }
         return "https://" + bucket + ".s3." + region + ".amazonaws.com/" + key;
     }
 }
